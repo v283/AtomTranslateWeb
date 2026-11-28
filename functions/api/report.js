@@ -1,4 +1,4 @@
-// POST /api/report — stores bug/feedback reports from report.html into the
+// POST /api/report — stores bug/feedback reports from /report into the
 // REPORTS KV namespace (binding configured in wrangler.toml). No third-party
 // form service is used, so nothing leaves the Cloudflare account.
 

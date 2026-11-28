@@ -1,4 +1,4 @@
-// Bug/feedback form on report.html → POST /api/report. A separate file, not an inline <script>,
+// Bug/feedback form on /report → POST /api/report. A separate file, not an inline <script>,
 // so the site-wide Content-Security-Policy in _headers can stay at script-src 'self'.
 const form = document.getElementById('report-form');
 const statusEl = document.getElementById('form-status');

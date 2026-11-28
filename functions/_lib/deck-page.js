@@ -159,8 +159,8 @@ function footerHtml(s, lang, { wide = false, extraHtml = "" } = {}) {
   <nav aria-label="Atom Translate">
     <a href="${catalogPath(lang)}">${escapeHtml(s.allDecks)}</a>
     <a href="${SITE_ORIGIN}${home}">Atom Translate</a>
-    <a href="${SITE_ORIGIN}/support.html">${escapeHtml(s.support)}</a>
-    <a href="${SITE_ORIGIN}/privacy-policy.html">${escapeHtml(s.privacy)}</a>
+    <a href="${SITE_ORIGIN}/support">${escapeHtml(s.support)}</a>
+    <a href="${SITE_ORIGIN}/privacy-policy">${escapeHtml(s.privacy)}</a>
   </nav>${extraHtml}
 </footer>`;
 }

@@ -29,18 +29,18 @@ const LANDING_ALTERNATES = [
 
 // The Quizlet import tutorial exists in the same locales as the landing page.
 const TUTORIAL_ALTERNATES = [
-  { hreflang: "en", path: "/tutorial-quizlet-import.html" },
-  { hreflang: "uk", path: "/uk/tutorial-quizlet-import.html" },
-  { hreflang: "x-default", path: "/tutorial-quizlet-import.html" },
+  { hreflang: "en", path: "/tutorial-quizlet-import" },
+  { hreflang: "uk", path: "/uk/tutorial-quizlet-import" },
+  { hreflang: "x-default", path: "/tutorial-quizlet-import" },
 ];
 
 const STATIC_PAGES = [
   ...LANDING_LANGS.map((lang) => ({ path: landingPath(lang), alternates: LANDING_ALTERNATES })),
-  { path: "/support.html" },
-  { path: "/tutorial-quizlet-import.html", alternates: TUTORIAL_ALTERNATES },
-  { path: "/uk/tutorial-quizlet-import.html", alternates: TUTORIAL_ALTERNATES },
-  { path: "/report.html" },
-  { path: "/privacy-policy.html" },
+  { path: "/support" },
+  { path: "/tutorial-quizlet-import", alternates: TUTORIAL_ALTERNATES },
+  { path: "/uk/tutorial-quizlet-import", alternates: TUTORIAL_ALTERNATES },
+  { path: "/report" },
+  { path: "/privacy-policy" },
   // The deck catalog, once per interface language; each lists all the others as alternates.
   ...CATALOG_LANGS.map((lang) => ({ path: catalogPath(lang), alternates: catalogAlternates() })),
 ];
