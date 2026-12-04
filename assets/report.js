@@ -39,7 +39,7 @@ form.addEventListener('submit', async (event) => {
     statusEl.textContent = 'Thanks — your report was sent. We read every one.';
     statusEl.className = 'form-status is-visible is-success';
   } catch (err) {
-    statusEl.textContent = 'Something went wrong. Please email gandribidav@gmail.com instead.';
+    statusEl.textContent = 'Something went wrong. Please email support@atomtranslate.com instead.';
     statusEl.className = 'form-status is-visible is-error';
   } finally {
     submitBtn.disabled = false;
