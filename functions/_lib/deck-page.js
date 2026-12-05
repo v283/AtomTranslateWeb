@@ -151,13 +151,13 @@ function headerHtml(s, { homeHref, webLink, wide = false }) {
 </header>`;
 }
 
-function footerHtml(s, lang, { wide = false, extraHtml = "" } = {}) {
+function footerHtml(s, lang, { wide = false, extraHtml = "", linkOrigin = "" } = {}) {
   const home = lang === "uk" ? "/uk/" : "/";
   return `
 <footer class="foot${wide ? " foot--wide" : ""}">
   <div class="foot__stores">${storeBadgesHtml(s)}</div>
   <nav aria-label="Atom Translate">
-    <a href="${catalogPath(lang)}">${escapeHtml(s.allDecks)}</a>
+    <a href="${linkOrigin}${catalogPath(lang)}">${escapeHtml(s.allDecks)}</a>
     <a href="${SITE_ORIGIN}${home}">Atom Translate</a>
     <a href="${SITE_ORIGIN}/support">${escapeHtml(s.support)}</a>
     <a href="${SITE_ORIGIN}/privacy-policy">${escapeHtml(s.privacy)}</a>
@@ -501,6 +501,10 @@ export function renderDeckPage({ variant, folder, sections, author, learners, la
   const description = deckDescription(folder, facts, authorName, lang);
   const appLink = mobileDeckUrl(shortId);
   const isMain = variant === "main";
+  // Links to other site pages: relative on the main host (so preview hosts stay on themselves),
+  // absolute on mobile.atomtranslate.com, which serves only /community/{CODE}: a relative link
+  // there would lead crawlers to mobile.atomtranslate.com/decks/… URLs that only 301 back.
+  const linkOrigin = isMain ? "" : SITE_ORIGIN;
   const indexable = isIndexableDeck({ name: folder.name, wordCount: facts.wordCount, sectionNames: sections.map((sec) => sec.name) });
   const sectionsWithWords = sections.filter((sec) => sec.wordCount > 0);
   const firstRanked = sections.find((sec) => sec.wordCount >= 4);
@@ -511,7 +515,7 @@ export function renderDeckPage({ variant, folder, sections, author, learners, la
     : "";
 
   const sectionCards = sectionsWithWords.map((sec) => `
-      <li><a class="sec-card" href="${escapeHtml(`${pathOf(canonical)}/${sectionSlug(sec)}`)}">
+      <li><a class="sec-card" href="${escapeHtml(`${linkOrigin}${pathOf(canonical)}/${sectionSlug(sec)}`)}">
         <span class="sec-card__icon"><img src="/assets/icons/books.png" width="36" height="36" alt=""></span>
         <span class="sec-card__body">
           <span class="sec-card__name">${breakableHtml(sec.name)}</span>
@@ -534,7 +538,7 @@ ${androidBannerHtml(s, intentUrl(shortId))}
 ${headerHtml(s, { homeHref: `${SITE_ORIGIN}${lang === "uk" ? "/uk/" : "/"}`, webLink: webCommunityLink(folder.short_id) })}
 <main class="page">
   <nav class="crumbs" aria-label="Breadcrumb">
-    <ol><li><a href="${catalogPath(lang)}">${escapeHtml(s.decks)}</a></li><li aria-current="page">${escapeHtml(folder.name)}</li></ol>
+    <ol><li><a href="${linkOrigin}${catalogPath(lang)}">${escapeHtml(s.decks)}</a></li><li aria-current="page">${escapeHtml(folder.name)}</li></ol>
   </nav>
   <section class="hero" aria-labelledby="deck-title">
     <div class="hero__head">
@@ -569,7 +573,7 @@ ${headerHtml(s, { homeHref: `${SITE_ORIGIN}${lang === "uk" ? "/uk/" : "/"}`, web
   </section>
 
 </main>
-${footerHtml(s, lang)}
+${footerHtml(s, lang, { linkOrigin })}
 ${hasQuiz ? `<div class="sticky-cta" hidden data-sticky-cta><a class="btn btn--primary" href="#quiz" data-start-quiz>${escapeHtml(s.demoTest)}</a></div>` : ""}`;
 
   return documentShell({

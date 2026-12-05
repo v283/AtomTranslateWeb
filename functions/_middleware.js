@@ -21,11 +21,31 @@ export async function onRequest(context) {
     return Response.redirect(url.toString(), 301);
   }
 
+  if (url.hostname === MOBILE_HOST && isSitePageOnMobileHost(url.pathname)) {
+    return Response.redirect(`https://${CANONICAL_HOST}${url.pathname}${url.search}`, 301);
+  }
+
   if (VIDEO_PAGES.has(url.pathname) && context.request.method === "GET") {
     return withVideoFeed(context);
   }
 
   return context.next();
+}
+
+// mobile.atomtranslate.com exists for the app link /community/{CODE} (plus the files that page
+// and app-link verification need). Every other page of the site is served there too, since it
+// is the same Pages project; canonicals point to atomtranslate.com, but a 301 keeps those copies
+// out of search for good. Kept on the mobile host: /community/* (redirecting it would break the
+// hand-off to the app), /.well-known/*, /api/* and /assets/* (fetched same-origin by the
+// community page), /decks/* (the deck function 301s to its canonical URL in one hop), and any
+// file with an extension (robots.txt, icons).
+const MOBILE_HOST = "mobile.atomtranslate.com";
+const MOBILE_HOST_KEPT_PREFIXES = ["/community/", "/.well-known/", "/api/", "/assets/", "/decks/"];
+
+function isSitePageOnMobileHost(pathname) {
+  if (MOBILE_HOST_KEPT_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return false;
+  const lastSegment = pathname.slice(pathname.lastIndexOf("/") + 1);
+  return !lastSegment.includes(".") || lastSegment.endsWith(".html");
 }
 
 // Pages whose #video-feed placeholder gets the latest YouTube Shorts filled in server-side.
