@@ -438,7 +438,7 @@ ul {
 /* ---------- Hero ---------- */
 
 .hero {
-  padding: 48px 0 72px;
+  padding: 48px 0 32px;
 }
 
 /* en, uk: both columns are tall (class-test card on the left, store buttons under the demo), so
@@ -486,30 +486,6 @@ ul {
   flex-wrap: wrap;
   gap: 14px;
   margin-bottom: 36px;
-}
-
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-}
-
-.hero-stats .stat {
-  font-family: var(--font-mono);
-}
-
-.hero-stats .stat strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  color: var(--text);
-}
-
-.hero-stats .stat span {
-  font-size: 0.76rem;
-  color: var(--text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 /* Hero visual: real app screenshot, cropped to the device only */
@@ -585,7 +561,7 @@ ul {
 /* ---------- Sections ---------- */
 
 .section {
-  padding: 72px 0;
+  padding: 48px 0;
 }
 
 .section-head {
@@ -1591,11 +1567,11 @@ ul {
 
 @media (max-width: 640px) {
   .hero {
-    padding: 56px 0 48px;
+    padding: 32px 0 24px;
   }
 
   .section {
-    padding: 52px 0;
+    padding: 40px 0;
   }
 
   .feature-grid {
@@ -1637,8 +1613,7 @@ ul {
     padding: 24px;
   }
 
-  .hero-ctas,
-  .hero-stats {
+  .hero-ctas {
     gap: 12px;
   }
 
@@ -2405,7 +2380,7 @@ html[lang="ja"] p {
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 40px;
   align-items: start;
-  margin-top: 56px;
+  margin-top: 40px;
 }
 
 .teach-results h3 {
@@ -2499,7 +2474,7 @@ html[lang="ja"] p {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 24px;
-  margin-top: 56px;
+  margin-top: 40px;
   padding: 36px 40px;
   border-radius: var(--radius-lg);
   background: #181c27;
