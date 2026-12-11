@@ -2171,135 +2171,8 @@ html[lang="ja"] p {
 
 /* ---------- For teachers (#teachers) ---------- */
 
-.teach-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 48px;
-  align-items: center;
-  margin-bottom: 44px;
-}
-
-.teach-top .section-head {
-  margin-bottom: 0;
-}
-
-.teach-top .section-head h2 .accent-text {
+#teachers .section-head h2 .accent-text {
   color: var(--accent);
-}
-
-.phone-mock {
-  margin: 0;
-  text-align: center;
-}
-
-.phone {
-  width: 250px;
-  margin: 0 auto;
-  padding: 10px;
-  border-radius: 36px;
-  background: #222838;
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 30px 60px -30px var(--shot-shadow);
-  text-align: start;
-}
-
-.phone__screen {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 390px;
-  padding: 28px 18px 18px;
-  border-radius: 27px;
-  background: var(--bg-elevated);
-}
-
-.phone__label {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
-
-.phone__title {
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-
-.phone__code {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.phone__code span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 5;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.phone__code .is-active {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.phone__field-label {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-}
-
-.phone__input {
-  padding: 10px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  font-size: 0.8rem;
-  color: var(--text-faint);
-}
-
-.phone__btn {
-  margin-top: auto;
-  padding: 12px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-.phone__note {
-  font-size: 0.7rem;
-  color: var(--text-faint);
-  text-align: center;
-}
-
-.phone-mock figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 16px;
-}
-
-.phone-mock figcaption strong {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  color: var(--text);
-}
-
-.phone-mock figcaption span {
-  font-size: 0.85rem;
-  color: var(--text-muted);
 }
 
 .teach-steps {
@@ -2489,17 +2362,8 @@ html[lang="ja"] p {
 }
 
 @media (max-width: 960px) {
-  .teach-top,
   .teach-results {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .teach-top {
-    gap: 32px;
-  }
-
-  .phone-mock {
-    justify-self: center;
   }
 }
 
