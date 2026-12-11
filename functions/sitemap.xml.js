@@ -34,11 +34,20 @@ const TUTORIAL_ALTERNATES = [
   { hreflang: "x-default", path: "/tutorial-quizlet-import" },
 ];
 
+// The "join a test" page for students exists in en and uk.
+const JOIN_ALTERNATES = [
+  { hreflang: "en", path: "/join" },
+  { hreflang: "uk", path: "/uk/join" },
+  { hreflang: "x-default", path: "/join" },
+];
+
 const STATIC_PAGES = [
   ...LANDING_LANGS.map((lang) => ({ path: landingPath(lang), alternates: LANDING_ALTERNATES })),
   { path: "/support" },
   { path: "/tutorial-quizlet-import", alternates: TUTORIAL_ALTERNATES },
   { path: "/uk/tutorial-quizlet-import", alternates: TUTORIAL_ALTERNATES },
+  { path: "/join", alternates: JOIN_ALTERNATES },
+  { path: "/uk/join", alternates: JOIN_ALTERNATES },
   { path: "/report" },
   { path: "/privacy-policy" },
   // The deck catalog, once per interface language; each lists all the others as alternates.
