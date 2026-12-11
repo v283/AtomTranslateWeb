@@ -438,7 +438,13 @@ ul {
 /* ---------- Hero ---------- */
 
 .hero {
-  padding: 92px 0 72px;
+  padding: 48px 0 72px;
+}
+
+/* en, uk: both columns are tall (class-test card on the left, store buttons under the demo), so
+   they start at the top instead of centring the shorter one. */
+.hero-grid:has(.hero-ctas--visual) {
+  align-items: start;
 }
 
 .hero-grid {
