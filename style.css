@@ -2188,10 +2188,7 @@ html[lang="ja"] p {
   padding: 24px;
 }
 
-.teach-step__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.teach-step__label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -2199,15 +2196,197 @@ html[lang="ja"] p {
   color: var(--accent-text);
 }
 
-.teach-step__top svg {
-  width: 24px;
-  height: 24px;
-  color: var(--accent);
+/* Step illustrations: small pieces of the app's own test screens, drawn in HTML so they stay
+   sharp and follow the theme. Decorative (aria-hidden); the step text says the same. */
+.teach-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 168px;
+  margin-bottom: 22px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, var(--accent-soft), var(--bg-elevated) 85%);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.art-setup,
+.art-results {
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.art-chips {
+  display: flex;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.art-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.art-chip.is-on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.art-mix {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+
+.art-mix span {
+  border-radius: 4px;
+}
+
+.art-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.art-row b {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.art-btn {
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 8px 16px -10px rgba(55, 138, 221, 0.8);
+}
+
+.art-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.art-qr {
+  width: clamp(72px, 38%, 104px);
+  height: auto;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px -14px var(--shot-shadow);
+}
+
+.art-share__side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.art-code {
+  font-family: var(--font-mono);
+  font-size: clamp(1.15rem, 2.3vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.art-link {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.68rem;
+  color: var(--accent-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.art-results {
+  position: relative;
+  gap: 9px;
+}
+
+.art-bar {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.art-bar b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text);
+  text-align: end;
+}
+
+.art-bar__track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--bg-chip);
+  overflow: hidden;
+}
+
+.art-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+}
+
+.art-bar__fill.tone-hi {
+  background: #5dcaa5;
+}
+
+.art-bar__fill.tone-mid {
+  background: var(--accent);
+}
+
+.art-bar__fill.tone-lo {
+  background: #f09595;
+}
+
+.art-xlsx {
+  align-self: flex-end;
+  margin-top: 2px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #1f7a4a;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
 }
 
 .teach-step h3 {
   font-size: 1.1rem;
-  margin: 16px 0 8px;
+  margin: 10px 0 8px;
 }
 
 .teach-step p {
