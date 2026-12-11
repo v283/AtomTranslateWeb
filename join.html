@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join a test with a code — Atom Translate</title>
+<meta name="description" content="Got a test code from your teacher? Enter it here to take the vocabulary test in your browser — on a phone or a computer, with no account, app or sign-up.">
+<link rel="canonical" href="https://atomtranslate.com/join">
+<link rel="alternate" hreflang="en" href="https://atomtranslate.com/join">
+<link rel="alternate" hreflang="uk" href="https://atomtranslate.com/uk/join">
+<link rel="alternate" hreflang="x-default" href="https://atomtranslate.com/join">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Join a test with a code — Atom Translate">
+<meta property="og:description" content="Enter the code from your teacher and take the test in your browser — no account needed.">
+<meta property="og:url" content="https://atomtranslate.com/join">
+<meta property="og:image" content="https://atomtranslate.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Join a test with a code — Atom Translate">
+<meta name="twitter:description" content="Enter the code from your teacher and take the test in your browser — no account needed.">
+<meta name="twitter:image" content="https://atomtranslate.com/og-image.png?v=2">
+
+<meta name="theme-color" content="#121316">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/">
+      <span class="logo-mark">
+        <img src="/appicon.png" alt="Atom Translate">
+      </span>
+      Atom Translate
+    </a>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" hidden data-theme-toggle data-label-light="Switch to light theme" data-label-dark="Switch to dark theme" aria-label="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 14.6A8.6 8.6 0 0 1 9.4 3.3a.8.8 0 0 0-1-1A10 10 0 1 0 21.7 15.6a.8.8 0 0 0-1-1Z"/></svg>
+      </button>
+      <details class="lang-menu" data-lang-menu>
+        <summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z"/></svg><span class="lang-menu__code">EN</span><svg class="lang-menu__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="lang-menu__list">
+          <li><a href="/join" hreflang="en" lang="en" aria-current="true">English</a></li>
+          <li><a href="/uk/join" hreflang="uk" lang="uk">Українська</a></li>
+        </ul>
+      </details>
+      <a class="btn btn-ghost hide-mobile" href="/">Home</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero join-hero">
+    <div class="container">
+      <span class="eyebrow">For students</span>
+      <h1>Join a test with your teacher’s code</h1>
+      <p>Type the code your teacher showed you. The test opens right in your browser — no account, no app, no sign-up.</p>
+
+      <form class="join-card" id="join-form" data-join-form data-join-prefill novalidate>
+        <div class="field">
+          <label for="join-code">Test code</label>
+          <input class="join-code" type="text" id="join-code" name="code" placeholder="AB3CD" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" autofocus aria-describedby="join-error">
+        </div>
+        <p class="join-error" id="join-error" data-join-error role="alert" hidden>That doesn’t look like a test code. It has 5 letters and digits, like AB3CD.</p>
+        <button class="btn btn-primary" type="submit">Open test</button>
+        <noscript><p class="join-error">This page needs JavaScript. Or open <a href="https://app.atomtranslate.com/login">app.atomtranslate.com</a> and use the Tests tab.</p></noscript>
+      </form>
+      <p class="join-note">Scanned a QR code or got a link? Just open it — it goes straight to the test.<br>Teacher? <a href="/#teachers">Create a test for your class</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 ValentineOS — Atom Translate</span>
+      <span class="join-footer-links"><a href="/">Home</a> · <a href="/decks">Decks</a> · <a href="/privacy-policy">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/join.js" defer></script>
+
+</body>
+</html>
