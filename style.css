@@ -514,6 +514,26 @@ ul {
   justify-content: center;
 }
 
+/* Store badges and "Open web app" under the demo (en, uk), so the text column stays short. */
+.hero-visual:has(.hero-ctas--visual) {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Two badges on one row, "Open web app" below at their combined width. */
+.hero-ctas--visual {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 0;
+}
+
+.hero-ctas--visual .btn-store.is-web {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
 .hero-shot {
   width: min(100%, 300px);
   height: auto;
@@ -1637,6 +1657,23 @@ ul {
   .header-actions .btn {
     padding: 11px 16px;
     font-size: 0.88rem;
+  }
+}
+
+/* Звичайні телефони (390–430 px): менші відступи шапки, щоб «Встановити» вміщувалась поруч
+   з перемикачами теми та мови. */
+@media (max-width: 430px) {
+  .site-header .container {
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .btn {
+    padding: 10px 14px;
   }
 }
 
